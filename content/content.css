@@ -1,0 +1,79 @@
+/* AdCookie Clear v2.0 – CSS-based banner hiding (fires before JS) */
+
+/* ── OneTrust ── */
+#onetrust-banner-sdk, #onetrust-consent-sdk, .onetrust-pc-dark-filter, #onetrust-pc-sdk,
+/* ── Cookiebot ── */
+#Cookiebot, #CybotCookiebotDialog, #CybotCookiebotDialogBody, .CybotCookiebotDialogActive,
+/* ── Cookie Information / cc ── */
+.cc-window, .cc-banner, .cc-overlay, .cc-revoke, .cc-grower,
+/* ── Cookielaw ── */
+#cookielaw-info-bar, .cookielaw-info-bar,
+/* ── TrustArc ── */
+#consent_blackbar, .consent_bumper, #truste-consent-content, .truste_overlay,
+/* ── Quantcast ── */
+#qc-cmp2-ui, #qc-cmp2-container, .qc-cmp2-container,
+/* ── Didomi ── */
+#didomi-notice, #didomi-popup, .didomi-popup-container, #didomi-host,
+/* ── Usercentrics ── */
+#usercentrics-root,
+/* ── Complianz ── */
+.cmplz-cookiebanner, #cmplz-cookiebanner,
+/* ── Borlabs ── */
+#BorlabsCookieBox, .BorlabsCookie,
+/* ── CookieYes ── */
+.cky-consent-container, #cky-consent-handler, .cky-overlay,
+/* ── Sourcepoint ── */
+div[id^="sp_message_container"], [id^="sp_message"], .sp_message_iframe,
+/* ── Piano / TinyPass ── */
+.tp-modal, .tp-backdrop, #tp-backdrop,
+/* ── iubenda ── */
+#iubenda-cs-banner, .iubenda-cs-container,
+/* ── Termly ── */
+#termly-code-snippet-support,
+/* ── WP Cookie Notice ── */
+#cookie-notice, .cookie-notice-container,
+/* ── Civic Cookie Control ── */
+#ccc, #ccc-overlay, .ccc-overlay,
+/* ── Cookiefirst ── */
+[id^="cookiefirst"], [class^="cookiefirst-"],
+/* ── Klaro ── */
+.klaro > .cookie-modal, .klaro > .cookie-notice,
+/* ── Utiq / Axel Springer ── */
+utiq-c2p, utiq-optin, [class*="utiq"], [id*="utiq"],
+/* ── Sso / consent overlays ── */
+.sso-modal, #sso-modal, .consent-modal-overlay, .consent-overlay,
+[class*="ConsentModal"], [id*="consent-overlay"],
+/* ── Cookie Script ── */
+#cookie-script-banner, .cookie-script-banner,
+/* ── Generic patterns ── */
+#cookie-banner, #cookie-notice, #cookie-consent, #cookie-popup, #cookie-overlay,
+#gdpr-banner, #gdpr-notice, #gdpr-popup, #gdpr-overlay,
+#consent-banner, #consent-modal, #consent-popup,
+#cookieConsent, #cookieNotice, #cookieBanner, #CookieConsent,
+.cookie-banner, .cookie-notice, .cookie-consent, .cookie-bar,
+.cookie-popup, .cookie-overlay, .cookie-modal, .cookie-disclaimer,
+.gdpr-banner, .gdpr-notice, .gdpr-popup,
+.consent-banner, .consent-modal, .consent-popup,
+.privacy-banner, [data-cookiebanner], [data-cookie-notice],
+[class*="CookieConsent"], [class*="cookie-consent"],
+[id*="cookie-consent"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Restore scroll */
+html, body {
+  overflow: auto !important;
+}
+
+html:has(#onetrust-consent-sdk),
+html:has(#CybotCookiebotDialog),
+html:has(.cc-window),
+html:has(utiq-c2p),
+html:has([class*="ConsentModal"]),
+html:has(#usercentrics-root) {
+  overflow: auto !important;
+  position: static !important;
+}

@@ -1,0 +1,52 @@
+{
+  "manifest_version": 2,
+  "name": "AdCookie Clear",
+  "version": "2.0.0",
+  "description": "Blocks ads, trackers, cookie banners. Auto-rejects consent dialogs. Strips tracking URLs. Upgrades HTTP to HTTPS.",
+  "author": "AdCookie Clear",
+
+  "icons": {
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png"
+  },
+
+  "browser_action": {
+    "default_icon": { "48": "icons/icon48.png" },
+    "default_popup": "popup/popup.html",
+    "default_title": "AdCookie Clear"
+  },
+
+  "background": {
+    "scripts": ["background/background.js"],
+    "persistent": true
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "storage",
+    "tabs",
+    "activeTab",
+    "<all_urls>"
+  ],
+
+  "content_security_policy": "script-src 'self'; object-src 'self'",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "adcookieclear@extension.ff",
+      "strict_min_version": "91.0"
+    }
+  }
+}
